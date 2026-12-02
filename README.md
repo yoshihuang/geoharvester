@@ -4,11 +4,13 @@
 
 ## 檔案結構
 ```
-index.html               主頁（關於、服務、實績、技術、團隊、著作、聯絡）
+index.html               主頁（中文內容；英日文由 assets/i18n 套用）
 admin.html               工作實績管理頁（管理者使用，網站上不放連結）
 assets/data/projects.js  工作實績資料（由 admin.html 產生／覆蓋）
 assets/css/style.css     樣式（品牌色定義在 :root）
 assets/js/main.js        實績顯示、分類篩選、手機選單、聯絡表單
+assets/js/i18n.js        語言切換
+assets/i18n/en.js, ja.js 英文、日文翻譯
 assets/img/              圖片
 材料/                     原始素材（上線時不需上傳）
 ```
@@ -25,6 +27,15 @@ assets/img/              圖片
 - 履約狀況不是「已完成」的案件，網站上會加註標籤，例如「結案中」。
 - 未儲存的變更會暫存在瀏覽器中，關閉頁面也不會遺失。
 - `admin.html` 只能修改本機檔案，無法更動線上網站，放在主機上也不會被他人竄改資料。若不希望被看到，上線時可以不要上傳這個檔案。
+
+## 多國語言（中文／English／日本語）
+- 網址：中文 `/geoharvester/`、英文 `/geoharvester/?lang=en`、日文 `/geoharvester/?lang=ja`。頁首與頁尾都有語言切換按鈕，網站會記住訪客上次的選擇；第一次造訪時依瀏覽器語言自動選擇。
+- **頁面文字**：中文直接寫在 `index.html`；英文在 `assets/i18n/en.js`，日文在 `assets/i18n/ja.js`。修改中文時，請一併修改兩個翻譯檔中同一個鍵（即元素上的 `data-i18n` 值）。
+- **新增文字區塊**：在元素加上 `data-i18n="新鍵名"`，再到 en.js、ja.js 加入同名的鍵。
+- **工作實績**：用 admin.html 編輯時填寫「英文／日文」欄位，空白時該語言顯示中文。
+  - 委託單位若已有翻譯，選定後會自動帶入。
+  - 勾選「只看缺少翻譯」可以找出還沒翻譯的案件。
+- **年度**：英文、日文版自動把民國年轉為西元年（例：110 → 2021）。
 
 ## 其他維護
 - **聯絡資訊**：修改 `index.html` 的 `#contact` 區塊；表單的收件信箱在 `assets/js/main.js` 的 `initForm()`。
